@@ -224,7 +224,7 @@ export function engine(canvas) {
       return { group, rim };
     });
   }
-  function render(p, time) {
+  function render(p, time, steady = false, brief = false) {
     sea.uniforms.clock.value = time;
     const { x, y, d } = p;
     plane.position.set(x, y + Math.sin(time * 1.8) * 0.055, -d);
@@ -233,9 +233,23 @@ export function engine(canvas) {
     plane.rotation.z = -p.roll * 0.89;
     plane.rotation.x = Math.atan2(p.climb, p.speed) * 0.67;
     const f = Math.max(0.96, 1.58 / camera.aspect);
-    camera.position.set(x - p.xSpeed * 0.079, y + 5.9 * f, -d + 13.2 * f);
-    camera.lookAt(x + p.xSpeed * 0.27, y + 0.68 * f + p.climb * 0.24, -d - 10.5 * f);
-    camera.rotateZ(-p.roll * 0.12);
+    camera.position.set(steady ? x : x - p.xSpeed * 0.079, y + 5.9 * f, -d + 13.2 * f);
+    const crop =
+      canvas.clientWidth <= 750
+        ? brief
+          ? 4.2
+          : canvas.clientWidth <= 576
+            ? 1.45
+            : 0
+        : brief && canvas.clientWidth < 1040
+          ? 1.8
+          : 0;
+    camera.lookAt(
+      steady ? x : x + p.xSpeed * 0.27,
+      y + (0.68 - crop) * f + (steady ? 0 : p.climb * 0.24),
+      -d - 10.5 * f
+    );
+    if (!steady) camera.rotateZ(-p.roll * 0.12);
     sky.position.copy(camera.position);
     hoops.forEach(({ group, rim }, i) => {
       group.visible = i >= p.passed;

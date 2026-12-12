@@ -8,9 +8,13 @@ Fly an unpowered glider through a chain of mountain gates. The three courses int
 
 ## Try it
 
-1. Pick Stillwater Bay and use **Pilot demo** to see a complete line.
-2. Start a manual flight with the arrow keys, WASD or the touch controls. Use the teal thermals to climb. Press **P** to pause.
+1. Pick Stillwater Bay and use **Pilot demo** to see the line. Press **C** or **Take control** to fly a section yourself. Return control to the instructor with C.
+2. Choose **Take off** for a scored flight. Use arrow keys, WASD or the touch controls. Use the teal thermals to climb. Press **P** to pause.
 3. Cross at least 70% of the rings. Near-centre passes and uninterrupted streaks earn extra points. Save a finished run as JSON and replay it.
+
+4. After a flight, choose a numbered gate to practise. **Flight school** also lets you begin directly at any of the 38 gates.
+
+[Flight school and verification notes](docs/flight-school.md) · [Mountain conditions](docs/wind.webp) · [Phone controls](docs/practice.webp)
 
 ## How it works
 
@@ -30,7 +34,9 @@ npm test
 npm start
 ```
 
-Open [English](http://127.0.0.1:4173/) or [Slovak](http://127.0.0.1:4173/?lang=sk). Set `PORT` to choose another local port. Run `npm run build` for the static client in `dist/`. A browser with WebGL 2 support is required. The bundle includes the [Three.js](https://threejs.org/) license.
+Open [English](http://127.0.0.1:4173/) or [Slovak](http://127.0.0.1:4173/?lang=sk). Set `PORT` to choose another local port. Run `npm run build` for the static client in `dist/`. WebGL 2 is required for the full terrain. A simple 2D instrument view is available if WebGL cannot initialise. The client includes the [Three.js](https://threejs.org/) license and [Chakra Petch](assets/fonts/chakra-petch-OFL.txt) by the Chakra Petch Project Authors under SIL OFL 1.1.
+
+Use `npx playwright install chromium` and `npm run test:browser` for the four interactive scenarios. `CHANNEL=msedge` uses an existing Edge installation. `QA_BASE` selects a hosted portfolio origin instead of the local test server.
 
 ## Verification service
 
